@@ -1,10 +1,10 @@
-import { cn } from "@/lib";
+import { cn } from "@/utils";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 type ButtonVariant = "default" | "secondary" | "ghost" | "destructive" | "link";
 type ButtonSize = "sm" | "md" | "lg" | "icon";
 
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
   leftIcon?: ReactNode;
@@ -33,7 +33,7 @@ const sizeStyles: Record<ButtonSize, string> = {
   icon: "h-10 w-10",
 };
 
-export function Button({
+export const Button = ({
   className,
   variant = "default",
   size = "md",
@@ -42,7 +42,7 @@ export function Button({
   isLoading,
   children,
   ...props
-}: ButtonProps) {
+}: Props) => {
   return (
     <button
       className={cn(
@@ -63,4 +63,4 @@ export function Button({
       ) : null}
     </button>
   );
-}
+};

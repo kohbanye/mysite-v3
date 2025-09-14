@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 import Link from "next/link";
 import { useState } from "react";
 
-export function Navigation() {
+export const Navigation = () => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -26,7 +26,6 @@ export function Navigation() {
       {/* Mobile */}
       <button
         type="button"
-        aria-label="Open menu"
         className="md:hidden inline-flex items-center justify-center h-9 w-9 rounded border border-black/[.08] dark:border-white/[.145]"
         onClick={() => setOpen((v) => !v)}
       >
@@ -51,4 +50,4 @@ export function Navigation() {
       ) : null}
     </nav>
   );
-}
+};

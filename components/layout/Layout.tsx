@@ -2,7 +2,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import type { PropsWithChildren } from "react";
 
-export function Layout({ children }: PropsWithChildren) {
+export const Layout = ({ children }: PropsWithChildren) => {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Header />
@@ -12,4 +12,4 @@ export function Layout({ children }: PropsWithChildren) {
       <Footer />
     </div>
   );
-}
+};

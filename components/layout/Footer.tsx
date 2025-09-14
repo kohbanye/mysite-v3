@@ -1,6 +1,6 @@
 import { siteConfig } from "@/config/site";
 
-export function Footer() {
+export const Footer = () => {
   const year = new Date().getFullYear();
   return (
     <footer className="w-full border-t border-black/[.08] dark:border-white/[.145] py-6 text-sm">
@@ -12,4 +12,4 @@ export function Footer() {
       </div>
     </footer>
   );
-}
+};

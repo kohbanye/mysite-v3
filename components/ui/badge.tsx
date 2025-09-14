@@ -1,9 +1,9 @@
-import { cn } from "@/lib";
+import { cn } from "@/utils";
 import type { HTMLAttributes } from "react";
 
 type BadgeVariant = "default" | "secondary" | "outline";
 
-export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
+type Props = HTMLAttributes<HTMLSpanElement> & {
   variant?: BadgeVariant;
 };
 
@@ -16,15 +16,11 @@ const variantStyles: Record<BadgeVariant, string> = {
   outline: "border-border text-foreground",
 };
 
-export function Badge({
-  className,
-  variant = "default",
-  ...props
-}: BadgeProps) {
+export const Badge = ({ className, variant = "default", ...props }: Props) => {
   return (
     <span
       className={cn(baseStyles, variantStyles[variant], className)}
       {...props}
     />
   );
-}
+};
