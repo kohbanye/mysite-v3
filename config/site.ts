@@ -1,7 +1,7 @@
 export const siteConfig = {
-  name: "mysite-v3",
-  url: "https://example.com",
-  description: "Portfolio and blog by Kohbanye",
+  name: "kohbanye",
+  url: "https://kohbanye.com",
+  description: "Portfolio and blog by Koh",
   mainNav: [
     { title: "Home", href: "/" },
     { title: "About", href: "/about" },
