@@ -45,11 +45,11 @@ Personal portfolio and blog website for Software Engineer & Bioinformatics/Chemi
 
 ### 2.2 About Page
 
-- [ ] Create professional bio section
-- [ ] Add education and experience timeline
-- [ ] Include research interests and expertise areas
-- [ ] Add personal interests/hobbies section
-- [ ] Create downloadable CV/resume link
+- [x] Create professional bio section
+- [x] Add education and experience timeline
+- [x] Include research interests and expertise areas
+- [x] Add personal interests/hobbies section
+- [x] Create downloadable CV/resume link
 
 ## Phase 3: Blog System
 
