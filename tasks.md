@@ -40,7 +40,6 @@ Personal portfolio and blog website for Software Engineer & Bioinformatics/Chemi
 
 - [x] Create hero section with introduction
 - [x] Add skills/technologies showcase
-- [x] Create featured projects preview
 - [x] Add recent blog posts preview
 - [x] Implement smooth scrolling and animations
 
@@ -51,14 +50,6 @@ Personal portfolio and blog website for Software Engineer & Bioinformatics/Chemi
 - [ ] Include research interests and expertise areas
 - [ ] Add personal interests/hobbies section
 - [ ] Create downloadable CV/resume link
-
-### 2.3 Projects Page
-
-- [ ] Create project grid layout
-- [ ] Design project card component
-- [ ] Add project filtering/categorization
-- [ ] Implement project detail modal/page
-- [ ] Add technology tags for each project
 
 ## Phase 3: Blog System
 
@@ -158,7 +149,6 @@ Personal portfolio and blog website for Software Engineer & Bioinformatics/Chemi
   /about
   /blog
     /[slug]
-  /projects
   /contact
 /components
   /ui
