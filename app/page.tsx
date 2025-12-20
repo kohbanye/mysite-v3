@@ -1,6 +1,9 @@
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
+import { SocialIconLink } from "@/components/ui/social-icon-link";
+import { socialLinks } from "@const/urls";
 import Link from "next/link";
+import { FaGithub, FaInstagram, FaXTwitter } from "react-icons/fa6";
 
 const skills = [
   "TypeScript",
@@ -28,21 +31,41 @@ const Home = () => {
           <div className="flex flex-col gap-1">
             <p className="text-lg">
               A bio/cheminformatics researcher and full-stack software engineer.
+              <br />I enjoy coding, watching movies, and photography.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/about"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ring-offset-background bg-foreground text-background hover:bg-foreground/90 h-10 px-4"
-            >
-              About Me
-            </Link>
-            <Link
-              href="#blog"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ring-offset-background border border-border bg-background hover:bg-foreground/5 h-10 px-4"
-            >
-              Read Blog
-            </Link>
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-2">
+              <SocialIconLink
+                href={socialLinks.github}
+                label="GitHub"
+                icon={<FaGithub size={20} aria-hidden="true" />}
+              />
+              <SocialIconLink
+                href={socialLinks.x}
+                label="X"
+                icon={<FaXTwitter size={20} aria-hidden="true" />}
+              />
+              <SocialIconLink
+                href={socialLinks.instagram}
+                label="Instagram"
+                icon={<FaInstagram size={20} aria-hidden="true" />}
+              />
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/about"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ring-offset-background bg-foreground text-background hover:bg-foreground/90 h-10 px-4"
+              >
+                About Me
+              </Link>
+              <Link
+                href="#blog"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ring-offset-background border border-border bg-background hover:bg-foreground/5 h-10 px-4"
+              >
+                Read Blog
+              </Link>
+            </div>
           </div>
         </Reveal>
       </section>
