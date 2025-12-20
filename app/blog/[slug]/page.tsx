@@ -5,11 +5,11 @@ import { format } from "date-fns";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-interface Props {
+type Props = {
   params: Promise<{ slug: string }>;
-}
+};
 
-export const generateStaticParams = async () => {
+export const generateStaticParams = () => {
   const slugs = getPostSlugs();
   return slugs.map((slug) => ({
     slug: slug.replace(/\.mdx$/, ""),

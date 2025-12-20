@@ -5,11 +5,11 @@ import path from "node:path";
 
 const postsDirectory = path.join(process.cwd(), "content/blog");
 
-export function getPostSlugs() {
+export const getPostSlugs = () => {
   return fs.readdirSync(postsDirectory);
-}
+};
 
-export function getPostBySlug(slug: string): BlogPost {
+export const getPostBySlug = (slug: string): BlogPost => {
   const realSlug = slug.replace(/\.mdx$/, "");
   const fullPath = path.join(postsDirectory, `${realSlug}.mdx`);
   const fileContents = fs.readFileSync(fullPath, "utf8");
@@ -23,13 +23,13 @@ export function getPostBySlug(slug: string): BlogPost {
     tags: data.tags,
     content,
   };
-}
+};
 
-export function getAllPosts(): BlogPost[] {
+export const getAllPosts = (): BlogPost[] => {
   const slugs = getPostSlugs();
   const posts = slugs
     .map((slug) => getPostBySlug(slug))
     // sort posts by date in descending order
     .sort((post1, post2) => (post1.date > post2.date ? -1 : 1));
   return posts;
-}
+};
