@@ -51,7 +51,7 @@ const BlogPostPage = async ({ params }: Props) => {
       </Link>
 
       <header className="mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold mb-6">{post.title}</h1>
+        <h1 className="text-3xl md:text-4xl font-bold mb-6">{post.title}</h1>
         <div className="flex items-center gap-4 text-muted">
           <time dateTime={post.date}>
             {format(new Date(post.date), "MMMM d, yyyy")}
@@ -66,7 +66,7 @@ const BlogPostPage = async ({ params }: Props) => {
         </div>
       </header>
 
-      <div className="prose prose-lg dark:prose-invert max-w-none">
+      <div className="prose dark:prose-invert max-w-none">
         <MDXContent source={post.content} />
       </div>
     </article>
