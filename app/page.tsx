@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { SocialIconLink } from "@/components/ui/social-icon-link";
+import { getAllPosts } from "@/lib/blog";
 import { socialLinks } from "@const/urls";
 import Link from "next/link";
 import { FaGithub, FaInstagram, FaXTwitter } from "react-icons/fa6";
@@ -27,6 +28,8 @@ const skills = [
 ] as const;
 
 const Home = () => {
+  const latestPosts = getAllPosts().slice(0, 2);
+
   return (
     <div className="container mx-auto px-4 sm:px-6 md:px-8 space-y-24 py-12 sm:py-16 md:py-24">
       {/* Hero */}
@@ -107,19 +110,18 @@ const Home = () => {
             Latest Posts
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {/* TODO: display actual blog posts */}
-            {[1, 2].map((i) => (
+            {latestPosts.map((post) => (
               <article
-                key={i}
-                className="rounded-lg border border-border p-6 hover:bg-foreground/5 transition-colors flex flex-col gap-4"
+                key={post.slug}
+                className="rounded-md border border-border p-6 hover:bg-foreground/2 transition-colors flex flex-col gap-4"
               >
-                <h3 className="text-lg font-medium">Post title {i}</h3>
-                <p className="text-sm text-muted-foreground">
-                  Brief summary of the post.
+                <h3 className="text-lg font-medium">{post.title}</h3>
+                <p className="text-sm text-muted-foreground line-clamp-2">
+                  {post.description}
                 </p>
                 <div>
                   <Link
-                    href="/blog"
+                    href={`/blog/${post.slug}`}
                     className="text-foreground underline-offset-4 hover:underline"
                   >
                     Read post →
