@@ -32,8 +32,14 @@ const Home = () => {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="#blog"
+              href="/about"
               className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ring-offset-background bg-foreground text-background hover:bg-foreground/90 h-10 px-4"
+            >
+              About Me
+            </Link>
+            <Link
+              href="#blog"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ring-offset-background border border-border bg-background hover:bg-foreground/5 h-10 px-4"
             >
               Read Blog
             </Link>
