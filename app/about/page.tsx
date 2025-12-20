@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/ui/reveal";
 import { siteConfig } from "@/config/site";
-import { aboutContent } from "@/content/about";
+import { aboutContent } from "@/const/about";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
