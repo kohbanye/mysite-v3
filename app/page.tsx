@@ -4,17 +4,27 @@ import { SocialIconLink } from "@/components/ui/social-icon-link";
 import { socialLinks } from "@const/urls";
 import Link from "next/link";
 import { FaGithub, FaInstagram, FaXTwitter } from "react-icons/fa6";
+import {
+  SiDocker,
+  SiGo,
+  SiNextdotjs,
+  SiPython,
+  SiPytorch,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
 
 const skills = [
-  "TypeScript",
-  "Next.js",
-  "React",
-  "Tailwind CSS",
-  "Python",
-  "PyTorch",
-  "PostgreSQL",
-  "Docker",
-];
+  { label: "TypeScript", icon: SiTypescript },
+  { label: "Next.js", icon: SiNextdotjs },
+  { label: "React", icon: SiReact },
+  { label: "Tailwind CSS", icon: SiTailwindcss },
+  { label: "Python", icon: SiPython },
+  { label: "PyTorch", icon: SiPytorch },
+  { label: "Golang", icon: SiGo },
+  { label: "Docker", icon: SiDocker },
+] as const;
 
 const Home = () => {
   return (
@@ -77,12 +87,13 @@ const Home = () => {
             Skills
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            {skills.map((skill) => (
+            {skills.map(({ label, icon: Icon }) => (
               <div
-                key={skill}
-                className="rounded-md border border-border p-4 text-sm"
+                key={label}
+                className="rounded-md border border-border p-4 text-sm flex items-center gap-3 text-nowrap"
               >
-                {skill}
+                <Icon size={20} className="shrink-0" />
+                <span className="leading-none">{label}</span>
               </div>
             ))}
           </div>
