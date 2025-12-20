@@ -21,7 +21,7 @@ export const generateMetadata = async ({ params }: Props) => {
   try {
     const post = getPostBySlug(slug);
     return {
-      title: `${post.title} | My Portfolio`,
+      title: `${post.title} | kohbanye.com`,
       description: post.description,
     };
   } catch {
