@@ -33,16 +33,14 @@ const Home = () => {
       <section>
         <Reveal className="max-w-3xl flex flex-col gap-2 sm:gap-4">
           <div className="flex flex-col gap-1">
-            <Badge variant="secondary">Software Engineer • Researcher</Badge>
+            <Badge variant="secondary">Researcher • Software Engineer</Badge>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight">
               Hi, I'm Koh.
             </h1>
           </div>
           <div className="flex flex-col gap-1">
             <p className="text-lg">
-              Full-stack software engineer and bio/cheminformatics researcher. I
-              craft performant web apps and research tools. Expertise in
-              TypeScript and Python.
+              A bio/cheminformatics researcher and full-stack software engineer.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
