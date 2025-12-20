@@ -73,7 +73,7 @@ const Home = () => {
                 About Me
               </Link>
               <Link
-                href="#blog"
+                href="/blog"
                 className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ring-offset-background border border-border bg-background hover:bg-foreground/5 h-10 px-4"
               >
                 Read Blog
