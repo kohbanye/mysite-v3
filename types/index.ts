@@ -2,3 +2,12 @@ export type NavigationItem = {
   title: string;
   href: string;
 };
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  date: string;
+  description: string;
+  tags: string[];
+  content: string;
+};

@@ -1,4 +1,5 @@
 import { Layout } from "@/components/layout/Layout";
+import "highlight.js/styles/github-dark.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";

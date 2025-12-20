@@ -55,17 +55,17 @@ Personal portfolio and blog website for Software Engineer & Bioinformatics/Chemi
 
 ### 3.1 MDX Configuration
 
-- [ ] Install and configure MDX dependencies
-- [ ] Set up MDX file structure (`/content/blog`)
-- [ ] Create MDX components for custom elements
-- [ ] Configure MDX plugins and remark/rehype plugins
-- [ ] Set up syntax highlighting for code blocks
+- [x] Install and configure MDX dependencies
+- [x] Set up MDX file structure (`/content/blog`)
+- [x] Create MDX components for custom elements
+- [x] Configure MDX plugins and remark/rehype plugins
+- [x] Set up syntax highlighting for code blocks
 
 ### 3.2 Blog Pages
 
-- [ ] Create blog listing page with pagination
-- [ ] Implement blog post detail page
-- [ ] Add blog post metadata (date, tags, reading time)
+- [x] Create blog listing page with pagination
+- [x] Implement blog post detail page
+- [x] Add blog post metadata (date, tags, reading time)
 - [ ] Create tag-based filtering system
 - [ ] Add search functionality for blog posts
 
