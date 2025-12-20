@@ -50,14 +50,9 @@ const Home = () => {
       {/* Skills */}
       <section id="skills">
         <Reveal className="flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-              Skills
-            </h2>
-            <p className="text-muted-foreground">
-              Primary tools and technologies.
-            </p>
-          </div>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+            Skills
+          </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {skills.map((skill) => (
               <div
@@ -74,14 +69,9 @@ const Home = () => {
       {/* Blog Preview */}
       <section id="blog">
         <Reveal className="flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-              Latest Posts
-            </h2>
-            <p className="text-muted-foreground">
-              Recent writing on engineering and research.
-            </p>
-          </div>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+            Latest Posts
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {/* TODO: display actual blog posts */}
             {[1, 2].map((i) => (
