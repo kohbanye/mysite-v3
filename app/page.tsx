@@ -4,7 +4,12 @@ import { SocialIconLink } from "@/components/ui/social-icon-link";
 import { getAllPosts } from "@/lib/blog";
 import { socialLinks } from "@const/urls";
 import Link from "next/link";
-import { FaGithub, FaInstagram, FaXTwitter } from "react-icons/fa6";
+import {
+  FaArrowRight,
+  FaGithub,
+  FaInstagram,
+  FaXTwitter,
+} from "react-icons/fa6";
 import {
   SiDocker,
   SiGo,
@@ -113,18 +118,24 @@ const Home = () => {
             {latestPosts.map((post) => (
               <article
                 key={post.slug}
-                className="rounded-md border border-border p-6 hover:bg-foreground/2 transition-colors flex flex-col gap-4"
+                className="rounded-md border border-border p-6 hover:bg-foreground/2 transition-colors flex flex-col gap-4 cursor-pointer group"
               >
-                <h3 className="text-lg font-medium">{post.title}</h3>
+                <h3 className="text-lg font-medium group-hover:text-primary transition-colors">
+                  {post.title}
+                </h3>
                 <p className="text-sm text-muted-foreground line-clamp-2">
                   {post.description}
                 </p>
                 <div>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="text-foreground underline-offset-4 hover:underline"
+                    className="text-foreground inline-flex items-center gap-1 hover:underline underline-offset-4"
                   >
-                    Read post →
+                    Read post
+                    <FaArrowRight
+                      size={12}
+                      className="-rotate-45 group-hover:rotate-0 transition-transform duration-300"
+                    />
                   </Link>
                 </div>
               </article>
