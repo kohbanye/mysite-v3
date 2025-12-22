@@ -1,4 +1,5 @@
 import { MDXContent } from "@/components/mdx-content";
+import { Reveal } from "@/components/ui/reveal";
 import { getPostBySlug, getPostSlugs } from "@/lib/blog";
 import type { BlogPost } from "@/types";
 import { format } from "date-fns";
@@ -42,7 +43,7 @@ const BlogPostPage = async ({ params }: Props) => {
   }
 
   return (
-    <article className="max-w-3xl mx-auto px-4 py-12">
+    <article className="container mx-auto px-4 sm:px-6 md:px-8 space-y-16 py-6 sm:py-10 md:py-12">
       <Link
         href="/blog"
         className="inline-flex items-center text-sm text-muted hover:text-foreground mb-8 transition-colors"
@@ -50,7 +51,7 @@ const BlogPostPage = async ({ params }: Props) => {
         ← Back to Blog
       </Link>
 
-      <header className="mb-12">
+      <Reveal>
         <h1 className="text-3xl md:text-4xl font-bold mb-6">{post.title}</h1>
         <div className="flex items-center gap-4 text-muted">
           <time dateTime={post.date}>
@@ -64,11 +65,11 @@ const BlogPostPage = async ({ params }: Props) => {
             ))}
           </div>
         </div>
-      </header>
+      </Reveal>
 
-      <div className="prose dark:prose-invert max-w-none">
+      <Reveal className="prose dark:prose-invert max-w-none">
         <MDXContent source={post.content} />
-      </div>
+      </Reveal>
     </article>
   );
 };
