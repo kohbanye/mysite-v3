@@ -1,3 +1,4 @@
+import { ObfuscatedEmail } from "@/components/ui/obfuscated-email";
 import { Reveal } from "@/components/ui/reveal";
 import { siteConfig } from "@/config/site";
 import type { Metadata } from "next";
@@ -33,13 +34,21 @@ const ContactPage = () => {
               <span className="font-medium text-muted-foreground text-sm tracking-wider">
                 E-mail
               </span>
-              <span className="text-lg">kohbanye [at] gmail.com</span>
+              <ObfuscatedEmail
+                username="kohbanye"
+                domain="gmail.com"
+                className="text-lg"
+              />
             </div>
             <div className="flex flex-col gap-1.5">
               <span className="font-medium text-muted-foreground text-sm tracking-wider">
                 Lab E-mail
               </span>
-              <span className="text-lg">sakano [at] li.comp.isct.ac.jp</span>
+              <ObfuscatedEmail
+                username="sakano"
+                domain="li.comp.isct.ac.jp"
+                className="text-lg"
+              />
             </div>
           </div>
         </Reveal>
