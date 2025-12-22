@@ -2,7 +2,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { siteConfig } from "@/config/site";
 import { aboutContent } from "@/const/about";
 import type { Metadata } from "next";
-import { FaClock, FaCode, FaFlask, FaUser } from "react-icons/fa6";
+import { FaBook, FaClock, FaCode, FaFlask, FaUser } from "react-icons/fa6";
 
 export const metadata: Metadata = {
   title: `About — ${siteConfig.name}`,
@@ -32,6 +32,35 @@ const AboutPage = () => {
           <div className="space-y-4 text-base leading-relaxed pl-1">
             {aboutContent.bio.paragraphs.map((p) => (
               <p key={p}>{p}</p>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Publications */}
+      <section>
+        <Reveal className="flex flex-col gap-4 max-w-3xl">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center gap-3">
+            <FaBook size={28} />
+            {aboutContent.publications.title}
+          </h2>
+          <div className="space-y-6 pl-1">
+            {aboutContent.publications.items.map((section) => (
+              <div key={section.category} className="space-y-3">
+                <h3 className="text-lg font-medium text-muted-foreground">
+                  {section.category}
+                </h3>
+                <ul className="space-y-3">
+                  {section.list.map((item) => (
+                    <li key={item} className="flex gap-3 items-start">
+                      <span className="mt-2.5 text-primary shrink-0">
+                        <div className="size-1.5 rounded-full bg-foreground" />
+                      </span>
+                      <span className="leading-relaxed">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </Reveal>
