@@ -1,11 +1,11 @@
 export const siteConfig = {
   name: "kohbanye",
   url: "https://kohbanye.com",
-  description: "Portfolio and blog by Koh",
+  description: "Portfolio and notes by Koh",
   mainNav: [
     { title: "Home", href: "/" },
     { title: "About", href: "/about" },
-    { title: "Blog", href: "/blog" },
+    { title: "Notes", href: "/notes" },
     { title: "Contact", href: "/contact" },
   ],
 } as const;

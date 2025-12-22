@@ -3,7 +3,7 @@ export type NavigationItem = {
   href: string;
 };
 
-export type BlogPost = {
+export type Note = {
   slug: string;
   title: string;
   date: string;

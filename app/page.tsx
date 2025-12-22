@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { SocialIconLink } from "@/components/ui/social-icon-link";
-import { getAllPosts } from "@/lib/blog";
+import { getAllNotes } from "@/lib/notes";
 import { socialLinks } from "@const/urls";
 import Link from "next/link";
 import {
@@ -33,7 +33,7 @@ const skills = [
 ] as const;
 
 const Home = () => {
-  const latestPosts = getAllPosts().slice(0, 2);
+  const latestNotes = getAllNotes().slice(0, 2);
 
   return (
     <div className="container mx-auto px-4 sm:px-6 md:px-8 space-y-24 py-12 sm:py-16 md:py-24">
@@ -78,10 +78,10 @@ const Home = () => {
                 About Me
               </Link>
               <Link
-                href="/blog"
+                href="/notes"
                 className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ring-offset-background border border-border bg-background hover:bg-foreground/5 h-10 px-4"
               >
-                Read Blog
+                Read Notes
               </Link>
             </div>
           </div>
@@ -108,25 +108,25 @@ const Home = () => {
         </Reveal>
       </section>
 
-      {/* Blog Preview */}
-      <section id="blog">
+      {/* Notes Preview */}
+      <section id="notes">
         <Reveal className="flex flex-col gap-4">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
             Latest Posts
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {latestPosts.map((post) => (
-              <Link key={post.slug} href={`/blog/${post.slug}`}>
+            {latestNotes.map((note) => (
+              <Link key={note.slug} href={`/notes/${note.slug}`}>
                 <article className="rounded-md border border-border p-6 hover:bg-foreground/2 transition-colors flex flex-col gap-4 cursor-pointer group">
                   <h3 className="text-lg font-medium group-hover:text-primary transition-colors">
-                    {post.title}
+                    {note.title}
                   </h3>
                   <p className="text-sm text-muted-foreground line-clamp-2">
-                    {post.description}
+                    {note.description}
                   </p>
                   <div className="text-foreground inline-flex items-center gap-1">
                     <span className="hover:underline underline-offset-4">
-                      Read post
+                      Read note
                     </span>
                     <FaArrowRight
                       size={12}
