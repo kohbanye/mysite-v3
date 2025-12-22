@@ -7,7 +7,7 @@ import { FaClock, FaCode, FaFlask, FaUser } from "react-icons/fa6";
 export const metadata: Metadata = {
   title: `About — ${siteConfig.name}`,
   description:
-    "Background, research interests, and engineering focus. Learn what I do and how to work with me.",
+    "About me. Background, research interests, and engineering focus.",
 };
 
 const AboutPage = () => {
