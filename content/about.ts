@@ -66,7 +66,7 @@ export const aboutContent = {
     interests: [
       "Cheminformatics, including molecular representation learning and molecular property prediction.",
       "Applying language models, diffusion models, and GNNs to chemistry and biology.",
-      "AI technologies that accelerate (natural product) drug discovery.",
+      "AI technologies that accelerate drug discovery.",
     ],
   },
   engineering: {
