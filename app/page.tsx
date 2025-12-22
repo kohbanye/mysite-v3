@@ -116,29 +116,25 @@ const Home = () => {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {latestPosts.map((post) => (
-              <article
-                key={post.slug}
-                className="rounded-md border border-border p-6 hover:bg-foreground/2 transition-colors flex flex-col gap-4 cursor-pointer group"
-              >
-                <h3 className="text-lg font-medium group-hover:text-primary transition-colors">
-                  {post.title}
-                </h3>
-                <p className="text-sm text-muted-foreground line-clamp-2">
-                  {post.description}
-                </p>
-                <div>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="text-foreground inline-flex items-center gap-1 hover:underline underline-offset-4"
-                  >
-                    Read post
+              <Link key={post.slug} href={`/blog/${post.slug}`}>
+                <article className="rounded-md border border-border p-6 hover:bg-foreground/2 transition-colors flex flex-col gap-4 cursor-pointer group">
+                  <h3 className="text-lg font-medium group-hover:text-primary transition-colors">
+                    {post.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground line-clamp-2">
+                    {post.description}
+                  </p>
+                  <div className="text-foreground inline-flex items-center gap-1">
+                    <span className="hover:underline underline-offset-4">
+                      Read post
+                    </span>
                     <FaArrowRight
                       size={12}
                       className="-rotate-45 group-hover:rotate-0 transition-transform duration-300"
                     />
-                  </Link>
-                </div>
-              </article>
+                  </div>
+                </article>
+              </Link>
             ))}
           </div>
         </Reveal>
