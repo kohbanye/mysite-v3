@@ -1,7 +1,6 @@
 export const aboutContent = {
   hero: {
     title: "About",
-    subtitle: "Background, interests, and what I care about when building.",
   },
   bio: {
     title: "Bio",

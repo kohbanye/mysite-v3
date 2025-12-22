@@ -16,12 +16,9 @@ const AboutPage = () => {
       {/* Hero */}
       <section>
         <Reveal className="max-w-3xl flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight">
-              {aboutContent.hero.title}
-            </h1>
-            <p className="text-lg">{aboutContent.hero.subtitle}</p>
-          </div>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight">
+            {aboutContent.hero.title}
+          </h1>
         </Reveal>
       </section>
 
