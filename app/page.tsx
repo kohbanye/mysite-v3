@@ -118,7 +118,7 @@ const Home = () => {
             {latestNotes.map((note) => (
               <Link key={note.slug} href={`/notes/${note.slug}`}>
                 <article className="rounded-md border border-border p-6 hover:bg-foreground/2 transition-colors flex flex-col gap-4 cursor-pointer group">
-                  <h3 className="text-lg font-medium group-hover:text-primary transition-colors">
+                  <h3 className="text-xl font-medium group-hover:text-primary transition-colors">
                     {note.title}
                   </h3>
                   <p className="text-sm text-muted-foreground line-clamp-2">
