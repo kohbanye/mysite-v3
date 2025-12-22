@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/ui/reveal";
 import { siteConfig } from "@/config/site";
-import { aboutContent } from "@/const/about";
+import { aboutContent } from "@/content/about";
 import type { Metadata } from "next";
 import { FaBook, FaClock, FaCode, FaFlask, FaUser } from "react-icons/fa6";
 
