@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "kohbanye",
+  name: "Koh Sakano",
   url: "https://kohbanye.com",
   description: "Portfolio and notes by Koh",
   mainNav: [

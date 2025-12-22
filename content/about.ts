@@ -1,7 +1,4 @@
 export const aboutContent = {
-  hero: {
-    title: "About",
-  },
   bio: {
     title: "Bio",
     paragraphs: [
@@ -45,11 +42,6 @@ export const aboutContent = {
       {
         date: "2024/04",
         title: "Enrolled at Tokyo Institute of Technology (M.Eng.).",
-      },
-      {
-        date: "2024/12",
-        title:
-          'Published the paper "NPGPT: natural product-like compound generation with GPT-based chemical language models".',
       },
       {
         date: "2024/04-Present",

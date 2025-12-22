@@ -17,7 +17,7 @@ const AboutPage = () => {
       <section>
         <Reveal className="max-w-3xl flex flex-col gap-4">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight">
-            {aboutContent.hero.title}
+            Koh Sakano
           </h1>
         </Reveal>
       </section>
