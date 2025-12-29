@@ -2,7 +2,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { siteConfig } from "@/config/site";
 import { aboutContent } from "@/content/about";
 import type { Metadata } from "next";
-import { FaBook, FaClock, FaCode, FaFlask, FaUser } from "react-icons/fa6";
+import { FaBook, FaClock, FaUser } from "react-icons/fa6";
 
 export const metadata: Metadata = {
   title: `About — ${siteConfig.name}`,
@@ -95,8 +95,7 @@ const AboutPage = () => {
         </Reveal>
       </section>
 
-      {/* Research */}
-      <section>
+      {/* <section>
         <Reveal className="flex flex-col gap-4">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center gap-3">
             <FaFlask size={28} />
@@ -115,7 +114,6 @@ const AboutPage = () => {
         </Reveal>
       </section>
 
-      {/* Engineering */}
       <section>
         <Reveal className="flex flex-col gap-4 max-w-3xl">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center gap-3">
@@ -133,7 +131,7 @@ const AboutPage = () => {
             ))}
           </ul>
         </Reveal>
-      </section>
+      </section> */}
     </div>
   );
 };
