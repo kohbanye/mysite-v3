@@ -18,7 +18,13 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The site serves Noto Sans JP and Noto Sans Mono from the installed Fontsource packages.
+
+## Writing notes
+
+In Codex, run `$write-blog-post` with a topic, outline, or draft. The [skill](.agents/skills/write-blog-post/SKILL.md) creates or updates an MDX file in `content/notes/` and checks the article and index locally.
+
+Each note appears at `/notes/<slug>`. Its frontmatter supplies the title, description, date, and tags used on the site, in the RSS feed at `/notes/feed.xml`, and in the social preview. Next.js generates the article’s share image at `/notes/<slug>/opengraph-image`. The preview uses a bundled [Noto Sans JP font](assets/og/OFL.txt) adapted from the [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/notosansjp).
 
 ## Learn More
 

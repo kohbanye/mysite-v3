@@ -10,6 +10,8 @@
   --card: #ffffff;
   --card-foreground: #171717;
   --accent: #111827; /* gray-900 */
+  --font-noto-sans: "Noto Sans JP Variable";
+  --font-noto-sans-mono: "Noto Sans Mono Variable";
 }
 
 @theme inline {
@@ -88,9 +90,20 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-noto-sans), ui-sans-serif, system-ui, -apple-system,
-    Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial,
-    "Apple Color Emoji", "Segoe UI Emoji";
+  font-family:
+    var(--font-noto-sans),
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Noto Sans,
+    Ubuntu,
+    Cantarell,
+    Helvetica Neue,
+    Arial,
+    "Apple Color Emoji",
+    "Segoe UI Emoji";
 }
 
 html {
@@ -100,7 +113,9 @@ html {
 .reveal {
   opacity: 0;
   transform: translateY(12px);
-  transition: opacity 500ms ease, transform 500ms ease;
+  transition:
+    opacity 500ms ease,
+    transform 500ms ease;
 }
 
 .reveal.is-visible {
