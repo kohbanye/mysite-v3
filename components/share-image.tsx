@@ -57,6 +57,7 @@ export const renderShareImage = async ({
 
       <div
         style={{
+          display: "block",
           fontSize: 72,
           lineHeight: 1.22,
           letterSpacing: "-0.035em",

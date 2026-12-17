@@ -14,11 +14,10 @@ export const generateStaticParams = () => {
 
 const getTagPage = cache((param: string) => {
   const notes = getAllNotes();
-  const tags = getNoteTags(notes);
-  // Match encoded params as well as decoded ones from static paths.
-  const tag = tags.includes(param)
-    ? param
-    : tags.find((candidate) => encodeURIComponent(candidate) === param);
+  // Next.js passes an encoded value to App Router pages.
+  const tag = getNoteTags(notes).find(
+    (candidate) => encodeURIComponent(candidate) === param,
+  );
   if (!tag) notFound();
 
   return { tag, notes: notes.filter((note) => note.tags.includes(tag)) };

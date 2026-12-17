@@ -10,7 +10,7 @@ Use the existing checkout. Write in the language the user requests, or match the
 ## Write the article
 
 1. Read existing posts in `content/notes/` to learn their tone, tags, and structure. When revising a post, find its existing file and keep its filename so the URL stays the same.
-2. Create new posts at `content/notes/<slug>.mdx`. Use the slug the user supplies or choose a descriptive slug with lowercase letters, digits, and hyphens. If a file already uses that name, choose a different slug to preserve the existing post.
+2. Create new posts at `content/notes/<slug>.mdx`. Before creating a file, check that the slug is a single path segment matching `^[a-z0-9-]+$` and is available under `/notes`. Reserve `opengraph-image`, `feed.xml`, and `tag` for the site's routes, and check `app/notes/` for other fixed routes. If the user's slug is invalid or reserved, ask for a valid replacement. If the user leaves the slug open, choose a descriptive one. If a file already uses the slug, choose a different one to preserve the existing post.
 3. Fill in the frontmatter. Use the requested publication date or the creation date, quoted in `YYYY-MM-DD` format. Reuse the spelling of existing tags when they cover the same topic. The title and description appear in share previews and RSS, so make them clear on their own.
 
    ```mdx
