@@ -7,11 +7,11 @@ export const alt = "Article preview from Koh Sakano's Notes";
 export const size = shareImageSize;
 export const contentType = "image/png";
 
-export default async function OpenGraphImage({
+const OpenGraphImage = async ({
   params,
 }: {
   params: Promise<{ slug: string }>;
-}) {
+}) => {
   const { slug } = await params;
   const note = getNoteBySlug(slug);
   if (!note) notFound();
@@ -21,4 +21,6 @@ export default async function OpenGraphImage({
     label: `${siteConfig.name} / Notes`,
     date: note.date,
   });
-}
+};
+
+export default OpenGraphImage;

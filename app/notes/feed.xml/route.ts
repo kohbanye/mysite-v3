@@ -11,7 +11,7 @@ const escapeXml = (value: string) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&apos;");
 
-export function GET() {
+export const GET = () => {
   const notesUrl = new URL("/notes", siteConfig.url).href;
   const feedUrl = new URL("/notes/feed.xml", siteConfig.url).href;
   const items = getAllNotes()
@@ -45,4 +45,4 @@ export function GET() {
 </rss>`,
     { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } },
   );
-}
+};

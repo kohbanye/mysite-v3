@@ -4,7 +4,7 @@ import type { Note } from "@/types";
 import { format, parseISO } from "date-fns";
 import Link from "next/link";
 
-export function NoteTags({ tags }: { tags: string[] }) {
+export const NoteTags = ({ tags }: { tags: string[] }) => {
   return (
     <ul className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-muted-foreground">
       {tags.map((tag) => (
@@ -19,9 +19,9 @@ export function NoteTags({ tags }: { tags: string[] }) {
       ))}
     </ul>
   );
-}
+};
 
-export function NotesList({ notes }: { notes: Note[] }) {
+export const NotesList = ({ notes }: { notes: Note[] }) => {
   if (!notes.length) {
     return <p className="text-muted-foreground">No notes published yet.</p>;
   }
@@ -52,4 +52,4 @@ export function NotesList({ notes }: { notes: Note[] }) {
       ))}
     </div>
   );
-}
+};

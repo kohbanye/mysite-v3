@@ -8,9 +8,9 @@ import { cache } from "react";
 
 type Props = { params: Promise<{ tag: string }> };
 
-export function generateStaticParams() {
+export const generateStaticParams = () => {
   return getNoteTags(getAllNotes()).map((tag) => ({ tag }));
-}
+};
 
 const getTagPage = cache((param: string) => {
   const notes = getAllNotes();
@@ -24,7 +24,9 @@ const getTagPage = cache((param: string) => {
   return { tag, notes: notes.filter((note) => note.tags.includes(tag)) };
 });
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export const generateMetadata = async ({
+  params,
+}: Props): Promise<Metadata> => {
   const { tag } = getTagPage((await params).tag);
   const title = `#${tag} | Notes`;
   const description = `Notes tagged with ${tag} by ${siteConfig.name}.`;
@@ -46,9 +48,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [{ url: "/notes/opengraph-image", alt: "Notes by Koh Sakano" }],
     },
   };
-}
+};
 
-export default async function TagPage({ params }: Props) {
+const TagPage = async ({ params }: Props) => {
   const { tag, notes } = getTagPage((await params).tag);
 
   return (
@@ -68,4 +70,6 @@ export default async function TagPage({ params }: Props) {
       <NotesList notes={notes} />
     </div>
   );
-}
+};
+
+export default TagPage;

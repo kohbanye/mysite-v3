@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function NotesPage() {
+const NotesPage = () => {
   const notes = getAllNotes();
   const tags = getNoteTags(notes);
 
@@ -48,4 +48,6 @@ export default function NotesPage() {
       <NotesList notes={notes} />
     </div>
   );
-}
+};
+
+export default NotesPage;

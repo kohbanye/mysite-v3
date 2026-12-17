@@ -7,7 +7,7 @@ export const shareImageSize = { width: 1200, height: 630 };
 
 let font: Promise<Buffer> | undefined;
 
-export async function renderShareImage({
+export const renderShareImage = async ({
   title,
   label,
   date,
@@ -15,7 +15,7 @@ export async function renderShareImage({
   title: string;
   label: string;
   date?: string;
-}) {
+}) => {
   font ??= readFile(
     path.join(process.cwd(), "assets/og/noto-sans-jp-bold.woff"),
   );
@@ -87,4 +87,4 @@ export async function renderShareImage({
       fonts: [{ name: "Noto Sans JP", data: await font, weight: 700 }],
     },
   );
-}
+};

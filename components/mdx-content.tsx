@@ -7,7 +7,7 @@ type MDXContentProps = {
   source: string;
 };
 
-export function MDXContent({ source }: MDXContentProps) {
+export const MDXContent = ({ source }: MDXContentProps) => {
   return (
     <MDXRemote
       source={source}
@@ -19,4 +19,4 @@ export function MDXContent({ source }: MDXContentProps) {
       }}
     />
   );
-}
+};
