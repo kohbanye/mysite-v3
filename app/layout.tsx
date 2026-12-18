@@ -1,23 +1,25 @@
 import { Layout } from "@/components/layout/Layout";
 import { siteConfig } from "@/config/site";
+import "@fontsource-variable/noto-sans-jp";
+import "@fontsource-variable/noto-sans-mono";
 import "highlight.js/styles/github-dark.css";
 import type { Metadata } from "next";
-import { Noto_Sans_JP, Noto_Sans_Mono } from "next/font/google";
 import "./globals.css";
 
-const notoSansJP = Noto_Sans_JP({
-  variable: "--font-noto-sans",
-  subsets: ["latin"],
-});
-
-const notoSansMono = Noto_Sans_Mono({
-  variable: "--font-noto-sans-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: siteConfig.name,
   description: siteConfig.description,
+  alternates: {
+    types: { "application/rss+xml": "/notes/feed.xml" },
+  },
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    title: siteConfig.name,
+    description: siteConfig.description,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 type Props = Readonly<{ children: React.ReactNode }>;
@@ -25,9 +27,7 @@ type Props = Readonly<{ children: React.ReactNode }>;
 const RootLayout = ({ children }: Props) => {
   return (
     <html lang="en">
-      <body
-        className={`${notoSansJP.variable} ${notoSansMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         <Layout>{children}</Layout>
       </body>
     </html>
