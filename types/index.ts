@@ -6,6 +6,7 @@ export type NavigationItem = {
 export type Note = {
   slug: string;
   title: string;
+  ogTitle?: string;
   date: string;
   description: string;
   tags: string[];

@@ -1,0 +1,91 @@
+---
+title: "ASCII文字だけでゲームボーイがしたい！"
+ogTitle: |-
+  ASCII文字だけで
+  ゲームボーイがしたい！
+date: "2026-12-18"
+description: "ターミナルでゲームボーイを動かす ascii-gameboy を作りました。ASCII文字だけしか表示できなくても大丈夫です。"
+tags: ["rust", "gameboy", "terminal"]
+---
+
+ターミナルでゲームボーイを動かして画面を ASCII 文字だけで描画して遊べるようにしました。もし、あなたが1978年発売のDEC VT100を使っていてASCII文字しか表示できなくても大丈夫。下のロゴをよく見ると、太いところは `#` で埋まっていて、輪郭には `(` や `/` が混じっているASCIIアートになっています。
+
+![ASCII文字で描いた Tobu Tobu Girl のタイトル画面とステージ](/notes/ascii-gameboy/screenshot.png)
+
+<small>画面は <a href="https://github.com/SimonLarsen/tobutobugirl">Tobu Tobu Girl</a>（Tangram Games、ゲーム素材は <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）</small>
+
+見やすい画面になるような文字の選び方には試行錯誤をしています。ASCIIアートの奥深さを学びました。
+
+### 明るさだけで文字を選ぶ
+
+最初は、画面をターミナルの文字数に合わせて縮めて、明るいところには空白、暗いところには `@`、その間には `.` や `:` を置きました。濃淡を10段階で表せるので、これで絵になりそうです。ところが動かしてみると、灰色の違いが見分けづらく、輪郭もぼやけてしまいました。
+
+たとえば、1文字分のマスに細い横線があるとします。真ん中を通るなら `-`、下の端を通るなら `_` が似ています。でも、マス全体の明るさを平均すると、どちらも同じ太さなら同じ値です。つまり、この明るさだけで文字を選ぶ方法では、元々の線がどこにあるかを反映することができません。
+
+### 文字の形で選ぶと輪郭がわかるようになる
+
+そこで、1文字分のマスを横2、縦4に分け、どこが暗いかを見ることにしました。Python スクリプトを書いて Menlo フォントの字形を96ピクセルのフォントサイズで描き、どのピクセルにどれだけインクが乗ったかを測りました。背景は0、完全に塗られたピクセルは255で、輪郭の半端に塗られたピクセルはその中間です。
+
+文字の画像も横2、縦4に区切り、区画ごとにピクセルの値を平均します。これで、1文字の形を8個の数値で表せます。いちばん濃い区画が255になるように揃えたあと、`-` と `_` はこうなります。濃い段がひとつ下にずれているのが分かります。
+
+```text
+    0   0      0   0
+    0   0      0   0
+   95 100      0   0
+    0   0    110 108
+```
+
+この各ASCII文字に対応する 2×4 の明るさ行列はあらかじめ作っておきます。実行中はゲーム画面を同じ8区画で平均し、暗いほどインクが多いとみなします。ゲーム画面の実際の明るさと明るさ行列の誤差が小さい文字を選びます。
+
+それでも最初は、横線に `+` が選ばれることがありました。横棒の位置は合っていても、縦棒がはみ出しています。インクが多すぎる区画の誤差に4倍の重みをつけると、`-` が選ばれるようになりました。
+
+ゲーム画面を対応する文字の形で表現することで、輪郭が前より見えるようになりました。
+
+### 塗る場所の文字は揃えて、輪郭だけ形で選ぶ
+
+文字の形で選ぶことで輪郭がはっきりしましたが、同じ色で塗りつぶされている場所でも、多少の明るさの違いにより色々な文字が混ざって見にくいという問題がありました。そこで、明るさがほぼ同じマスは、` `（空白）・`.`・`+`・`#` の4文字で塗り分けることにしました。明暗が入り混じるマスでは、横4、縦8で形を見ます。画面と記号の両方を少しぼかしてから比べると、線の位置がわずかにずれても、近い形を拾えます。
+
+同じタイトル画面を3つの方式で描くと、ロゴの上の空に違いが出ます。左下の文字の形で選んだバージョンでは灰色の空が `]` の縦縞になります。右下の塗りは同じ文字で統一するバージョンでは、空が `+`、その手前の明るい雲が `.` で揃っています。
+
+[![Tobu Tobu Girl の同じタイトル画面を比較。元の画面、明るさだけで選んだバージョン、文字の形で選んだバージョン、塗りと輪郭を分けた最終バージョンの順](/notes/ascii-gameboy/ascii-rendering-comparison.png)](/notes/ascii-gameboy/ascii-rendering-comparison.png)
+
+### 元の画面にどれくらい近いかの評価
+
+無闇に試行錯誤をしていたわけではなく、元の画面とASCIIアートがどれくらい似ているかを SSIM（Structural Similarity Index Measure、構造的類似度）という指標で定量的に測っていました。2枚の画像から同じ位置の小さな範囲を取り、一方を `x`、もう一方を `y` とすると、その範囲での SSIM は次の式で求められます。
+
+<math display="block" aria-label="小領域 x と y の SSIM の式">
+  <mrow>
+    <mi mathvariant="normal">SSIM</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo>
+    <mfrac>
+      <mrow>
+        <mo>(</mo><mn>2</mn><msub><mi>μ</mi><mi>x</mi></msub><msub><mi>μ</mi><mi>y</mi></msub><mo>+</mo><msub><mi>C</mi><mn>1</mn></msub><mo>)</mo>
+        <mo>(</mo><mn>2</mn><msub><mi>σ</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub><mo>)</mo>
+      </mrow>
+      <mrow>
+        <mo>(</mo><msubsup><mi>μ</mi><mi>x</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>μ</mi><mi>y</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>C</mi><mn>1</mn></msub><mo>)</mo>
+        <mo>(</mo><msubsup><mi>σ</mi><mi>x</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>y</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub><mo>)</mo>
+      </mrow>
+    </mfrac>
+  </mrow>
+</math>
+
+μₓ と μᵧ は平均の明るさ、σₓ² と σᵧ² は明るさのばらつき（分散）です。σₓᵧ は共分散で、それぞれの画像で平均より明るい場所や暗い場所がどれだけ重なるかを表します。
+
+C₁ と C₂ は、平らな面などで分母がゼロに近づくのを防ぐ定数です。画素値の範囲を L（8ビットなら255）とすると、通常は C₁ = (0.01L)²、C₂ = (0.03L)² とします。この小さな範囲をずらしながら求めた値を画像全体で平均します。同じ画像なら1になります。[Wang ら、2004](#参考文献)
+
+比較には、タイトルやステージなど6場面を87列×39行で描いた出力を使いました。出力した文字を画像にして、文字の細かな線に引っ張られすぎないよう、元の画面と出力の両方に軽くぼかし（ガウスぼかし、σ = 2）をかけてから比べました。
+
+| 文字の選び方 | SSIM（6場面の平均） |
+| --- | ---: |
+| 明るさだけで選んだバージョン | 0.528 |
+| 形で選んだバージョン | 0.560 |
+| 塗り文字を固定し、輪郭は形で選ぶバージョン | 0.561 |
+
+明るさだけで選ぶより、文字の形も見るほうが元の画面に近づきました。一方、塗り文字を固定するかどうかで差は0.001です。画像を並べると空の縦縞は目につきますが、この差は点数にはほとんど表れませんでした。右下の最終バージョンでも `PRESS START` は読みにくいままだったりとストレスなく遊ぶことはまだ難しいかもしれませんが、簡単なゲームならクリアできそうなグラフィックにはなったのではないでしょうか。
+
+手元の ROM で試すなら、macOS と Linux 向けの実行ファイルをダウンロードできます。[ascii-gameboy の Releases](https://github.com/kohbanye/ascii-gameboy/releases)
+
+### 参考文献
+
+- Xuemiao Xu, Linling Zhang, and Tien-Tsin Wong. 2010. Structure-based ASCII art. *ACM Transactions on Graphics* 29, 4 (SIGGRAPH 2010), Article 52. [DOI](https://doi.org/10.1145/1833351.1778789) · [PDF](https://www.cg.tuwien.ac.at/courses/CA/material/papers/AsciiArt.pdf)
+- Zhou Wang, Alan C. Bovik, Hamid R. Sheikh, and Eero P. Simoncelli. 2004. Image quality assessment: From error visibility to structural similarity. *IEEE Transactions on Image Processing* 13, 4 (April 2004), 600–612. [DOI](https://doi.org/10.1109/TIP.2003.819861) · [PDF](https://ece.uwaterloo.ca/~z70wang/publications/ssim.pdf)

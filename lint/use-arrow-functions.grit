@@ -1,0 +1,9 @@
+language js
+
+or {
+  JsFunctionDeclaration(),
+  JsFunctionExportDefaultDeclaration(),
+  JsFunctionExpression()
+} as $function where {
+  register_diagnostic(span=$function, message="Use an arrow function.")
+}

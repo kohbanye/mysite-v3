@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { SocialIconLink } from "@/components/ui/social-icon-link";
-import { getAllNotes } from "@/lib/notes";
+import { getAllNotes, notePath } from "@/lib/notes";
 import { socialLinks } from "@const/urls";
 import Link from "next/link";
 import {
@@ -116,7 +116,7 @@ const Home = () => {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {latestNotes.map((note) => (
-              <Link key={note.slug} href={`/notes/${note.slug}`}>
+              <Link key={note.slug} href={notePath(note.slug)}>
                 <article className="rounded-md border border-border p-6 hover:bg-foreground/2 transition-colors flex flex-col gap-4 cursor-pointer group">
                   <h3 className="text-xl font-medium group-hover:text-primary transition-colors">
                     {note.title}

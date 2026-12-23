@@ -6,19 +6,41 @@ import path from "node:path";
 const notesDirectory = path.join(process.cwd(), "content/notes");
 
 export const getNoteSlugs = () => {
-  return fs.readdirSync(notesDirectory);
+  return fs
+    .readdirSync(notesDirectory, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".mdx"))
+    .map((entry) => entry.name.slice(0, -4));
 };
 
-export const getNoteBySlug = (slug: string): Note => {
-  const realSlug = slug.replace(/\.mdx$/, "");
-  const fullPath = path.join(notesDirectory, `${realSlug}.mdx`);
-  const fileContents = fs.readFileSync(fullPath, "utf8");
+export const getNoteBySlug = (slug: string): Note | undefined => {
+  if (
+    !slug ||
+    slug.includes("/") ||
+    slug.includes("\\") ||
+    slug.includes("\0")
+  ) {
+    return undefined;
+  }
+
+  const fullPath = path.join(notesDirectory, `${slug}.mdx`);
+  let fileContents: string;
+  try {
+    fileContents = fs.readFileSync(fullPath, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    throw error;
+  }
+
   const { data, content } = matter(fileContents);
 
   return {
-    slug: realSlug,
+    slug,
     title: data.title,
-    date: data.date,
+    ogTitle: typeof data.ogTitle === "string" ? data.ogTitle.trim() : undefined,
+    date:
+      data.date instanceof Date
+        ? data.date.toISOString().slice(0, 10)
+        : data.date,
     description: data.description,
     tags: data.tags,
     content,
@@ -26,10 +48,20 @@ export const getNoteBySlug = (slug: string): Note => {
 };
 
 export const getAllNotes = (): Note[] => {
-  const slugs = getNoteSlugs();
-  const notes = slugs
+  return getNoteSlugs()
     .map((slug) => getNoteBySlug(slug))
-    // sort notes by date in descending order
-    .sort((note1, note2) => (note1.date > note2.date ? -1 : 1));
-  return notes;
+    .filter((note): note is Note => note !== undefined)
+    .sort(
+      (a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug),
+    );
 };
+
+export const getNoteTags = (notes: Note[]) => {
+  return [...new Set(notes.flatMap((note) => note.tags))].sort((a, b) =>
+    a.localeCompare(b),
+  );
+};
+
+export const notePath = (slug: string) => `/notes/${encodeURIComponent(slug)}`;
+export const noteTagPath = (tag: string) =>
+  `/notes/tag/${encodeURIComponent(tag)}`;
