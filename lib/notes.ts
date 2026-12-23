@@ -36,6 +36,7 @@ export const getNoteBySlug = (slug: string): Note | undefined => {
   return {
     slug,
     title: data.title,
+    ogTitle: typeof data.ogTitle === "string" ? data.ogTitle.trim() : undefined,
     date:
       data.date instanceof Date
         ? data.date.toISOString().slice(0, 10)

@@ -1,5 +1,4 @@
-import { renderShareImage, shareImageSize } from "@/components/share-image";
-import { siteConfig } from "@/config/site";
+import { renderNoteShareImage, shareImageSize } from "@/components/share-image";
 import { getNoteBySlug } from "@/lib/notes";
 import { notFound } from "next/navigation";
 
@@ -16,11 +15,7 @@ const OpenGraphImage = async ({
   const note = getNoteBySlug(slug);
   if (!note) notFound();
 
-  return renderShareImage({
-    title: note.title,
-    label: `${siteConfig.name} / Notes`,
-    date: note.date,
-  });
+  return renderNoteShareImage(note.ogTitle || note.title);
 };
 
 export default OpenGraphImage;
